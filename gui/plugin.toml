@@ -1,0 +1,11 @@
+id = "translate-selection"
+name = "Translate Selection"
+version = "0.5.0"
+contract = "1.22"
+description = "Smart Hybrid LLM/MT translation for OpenCode Desktop 2.6+ (Rune): message menu, composer selection, clipboard hotkey, and floating translator window."
+entry = "init.js"
+capabilities = ["network", "clipboard-read", "server-write", "windows"]
+
+[[stores]]
+name = "settings"
+scope = "global"

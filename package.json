@@ -1,7 +1,7 @@
 {
   "name": "opencode-translate-selection",
-  "version": "0.4.1",
-  "description": "Instant inline translation tooltip for OpenCode Desktop (v2.2.0+) and Terminal TUI (hotkeys, last turn, side panel) with Smart Hybrid LLM/MT routing across all languages",
+  "version": "0.5.0",
+  "description": "Smart Hybrid LLM/MT translation for OpenCode Desktop (2.6+ Rune) and Terminal TUI across all languages",
   "author": "Realmagnum",
   "license": "MIT",
   "repository": {
@@ -33,6 +33,7 @@
   ],
   "type": "module",
   "files": [
+    "gui",
     "dist",
     "src",
     "server.ts",
@@ -44,18 +45,15 @@
   ],
   "exports": {
     ".": "./src/index.ts",
-    "./gui-experimental": "./dist/gui-experimental.cjs",
+    "./gui-experimental": "./gui/plugin.toml",
     "./tui": "./dist/tui.js"
   },
   "scripts": {
-    "build": "vite build && node build-tui.mjs",
-    "build:gui": "vite build",
+    "build": "node build-tui.mjs",
     "build:tui": "node build-tui.mjs",
-    "watch": "vite build --watch",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test \"test/**/*.test.ts\"",
-    "ci": "npm run typecheck && npm test && npm run build",
-    "check:dom": "node ../opencode-plugin-dom/scripts/check-dom.mjs ."
+    "test": "node --experimental-strip-types --test test/detector.test.ts test/formatter.test.ts test/i18n.test.ts test/llm-engine.test.ts test/shield.test.ts test/tui-extract.test.ts test/gui-engine.test.mjs",
+    "ci": "npm run typecheck && npm test && npm run build"
   },
   "engines": {
     "node": ">=22"
@@ -63,11 +61,11 @@
   "peerDependencies": {
     "@opentui/core": ">=0.6.6",
     "@opentui/solid": ">=0.6.6",
+    "effect": "^4.0.0",
     "solid-js": ">=1.9.0"
   },
   "dependencies": {
-    "@opencode/plugin": "^2.2.0",
-    "opencode-plugin-dom": "file:../opencode-plugin-dom"
+    "@opencode/plugin": "^2.6.0"
   },
   "devDependencies": {
     "@babel/core": "^8.0.9",

@@ -16,7 +16,7 @@ export async function compile(outfile = OUT_FILE) {
     format: "esm",
     target: "es2022",
     legalComments: "none",
-    external: ["solid-js", "solid-js/*", "@opentui/*", "@opencode/plugin/*"],
+    external: ["solid-js", "solid-js/*", "@opentui/*", "@opencode/plugin", "@opencode/plugin/*", "effect", "effect/*"],
     plugins: [
       {
         name: "solid-universal",
