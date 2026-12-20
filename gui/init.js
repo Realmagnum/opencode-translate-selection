@@ -571,6 +571,38 @@ module.exports = plugin.defineWindow(function (ctx) {
                 ui.field({ w: 180, editor: targetsEditor, placeholder: "ru, en" })
               ),
               ui.settingsRow(
+                { id: "ts-timeout", title: I18n.T("settings.llmTimeout") },
+                ui.select({
+                  value: String(s.llmTimeoutMs),
+                  options: [
+                    { value: "2000", label: "2000 ms" },
+                    { value: "3500", label: "3500 ms" },
+                    { value: "5000", label: "5000 ms" },
+                    { value: "8000", label: "8000 ms" },
+                    { value: "15000", label: "15000 ms" },
+                  ],
+                  onChange: view.Handler(function (ev) {
+                    if (ev.value) updateSettings({ llmTimeoutMs: Number(ev.value) });
+                  }),
+                })
+              ),
+              ui.settingsRow(
+                { id: "ts-max-chars", title: I18n.T("settings.maxChars") },
+                ui.select({
+                  value: String(s.maxChars),
+                  options: [
+                    { value: "500", label: "500" },
+                    { value: "1500", label: "1500" },
+                    { value: "2000", label: "2000" },
+                    { value: "4000", label: "4000" },
+                    { value: "6000", label: "6000" },
+                  ],
+                  onChange: view.Handler(function (ev) {
+                    if (ev.value) updateSettings({ maxChars: Number(ev.value) });
+                  }),
+                })
+              ),
+              ui.settingsRow(
                 { id: "ts-drop-src", title: I18n.T("settings.dropSourceLang") },
                 ui.switch({
                   checked: s.dropSourceLang,
