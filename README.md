@@ -21,8 +21,12 @@
 ---
 
 > [!IMPORTANT]
-> **Requires OpenCode v2.2.0 or newer**.
-> - **In OpenCode Desktop**: Provides an instant floating translation tooltip on text selection directly above the native **Quote** toolbar.
+> **OpenCode Desktop `>= 2.6.0` (Rune / Psychoscript)** — native plugin in `gui/` (`gui/plugin.toml`, `capabilities = ["network", "clipboard-read", "server-write", "windows"]`):
+> - **Message menu (`session.message`)**: translate any user/assistant message directly.
+> - **Smart Translate (`Ctrl/Cmd+Shift+T` / `/translate`)**: translates active `Composer.Selection()` or copied timeline text via `System.ClipboardTextAsync()`.
+> - **Last Assistant Reply (`Ctrl/Cmd+Alt+T`)**: translates the latest assistant turn via `Timeline.Turns()`.
+> - **Display**: configurable floating `AddWindow` (always on top), `AddPanel`, or `AddDialog` + `TitlebarItem` + `SettingsPage`.
+> - **OpenCode Desktop `<= 2.5.1` (Electron)** is preserved in `legacy/electron-plugin/`.
 > - **In OpenCode TUI / Terminal**: Provides conflict-free hotkeys (`Alt+T`, `Alt+Shift+T`, `Alt+P`), slash commands (`/translate`, `/translate-last`, `/translate-panel`, `/translate-config`), a scrollable multiline translation modal, an interactive side panel (`session.panel`), and seamless clipboard integration.
 
 ---
